@@ -5,7 +5,7 @@ st.title("Mera Gemini Chatbot")
 
 if "chat" not in st.session_state:
     st.session_state.client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
-    st.session_state.chat = st.session_state.client.chats.create(model="gemini-3.8-flash")
+    st.session_state.chat = st.session_state.client.chats.create(model="gemini-3.5-flash-lite")
     st.session_state.history = []
 
 for role, text in st.session_state.history:
