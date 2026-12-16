@@ -18,7 +18,7 @@ if msg := st.chat_input("Kuch poochho..."):
     st.chat_message("user").write(msg)
     try:
         stream = st.session_state.chat.send_message_stream(msg)
-                reply = st.chat_message("assistant").write_stream(c.text or "" for c in stream)
+        reply = st.chat_message("assistant").write_stream(c.text or "" for c in stream)
         st.session_state.history += [("user", msg), ("assistant", reply)]
     except Exception as e:
         st.error(f"Error: {e}")
