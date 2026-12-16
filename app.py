@@ -2,6 +2,9 @@ import streamlit as st
 from google import genai
 
 st.title("Mera Gemini Chatbot")
+if st.button("🗑️ Naya Chat"):
+    st.session_state.pop("chat", None)
+    st.session_state.pop("history", None)
 
 if "chat" not in st.session_state:
     st.session_state.client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
